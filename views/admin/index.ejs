@@ -1,0 +1,11 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>Admin Dashboard</h1>
+
+<ul class="admin-links">
+  <% if (currentUser.role === 'ADMIN') { %>
+    <li><a href="/admin/projects">Manage Projects</a></li>
+    <li><a href="/admin/categories">Manage Categories</a></li>
+    <li><a href="/admin/users">Manage Users</a></li>
+  <% } %>
+  <li><a href="/admin/contacts">View Contact Submissions</a></li>
+</ul>

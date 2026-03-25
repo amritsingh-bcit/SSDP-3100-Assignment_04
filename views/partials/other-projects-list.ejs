@@ -1,0 +1,5 @@
+<ul class="sidebar-list">
+  <% projects.forEach(p => { %>
+    <li><a href="/projects/<%= p.slug %>"><%= p.title %></a></li>
+  <% }) %>
+</ul>

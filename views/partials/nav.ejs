@@ -1,0 +1,24 @@
+<nav class="main-nav">
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/projects">Projects</a>
+    <a href="/contact">Contact</a>
+    <% if (currentUser && (currentUser.role === 'MODERATOR' || currentUser.role === 'ADMIN')) { %>
+      <a href="/admin">Admin</a>
+    <% } %>
+  </div>
+  <div class="nav-user">
+    <% if (currentUser) { %>
+      <span class="nav-nickname"><%= currentUser.nickname %></span>
+      <% if (currentUser.role === 'MODERATOR' || currentUser.role === 'ADMIN') { %>
+        <span class="nav-role nav-role--<%= currentUser.role.toLowerCase() %>"><%= currentUser.role %></span>
+      <% } %>
+      <form action="/auth/logout" method="POST" style="display:inline;">
+        <button type="submit" class="btn-nav">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/login" class="btn-nav">Login</a>
+    <% } %>
+  </div>
+</nav>

@@ -1,0 +1,95 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>Edit Project: <%= project.title %></h1>
+<a href="/admin/projects">← Back to Projects</a>
+
+<% if (error) { %><p class="msg msg--error"><%= error %></p><% } %>
+
+<form action="/admin/projects/<%= project._id %>" method="POST" enctype="multipart/form-data" style="margin-top:16px;">
+  <div class="form-group">
+    <label>Title (required)</label>
+    <input type="text" name="title" value="<%= project.title %>" required />
+  </div>
+  <div class="form-group">
+    <label>Slug (required)</label>
+    <input type="text" name="slug" value="<%= project.slug %>" required pattern="[a-z0-9\-]+" />
+  </div>
+  <div class="form-group">
+    <label>Description (required)</label>
+    <textarea name="description" rows="4" required><%= project.description %></textarea>
+  </div>
+  <div class="form-group">
+    <label>Tagline (optional)</label>
+    <input type="text" name="tagline" value="<%= project.tagline || '' %>" />
+  </div>
+  <div class="form-group">
+    <label>Category (required)</label>
+    <select name="categoryId" required>
+      <option value="">-- Select --</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>" <%= project.categoryId && project.categoryId.toString() === cat._id.toString() ? 'selected' : '' %>>
+          <%= cat.name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Tags (comma-separated)</label>
+    <input type="text" name="tags" value="<%= project.tags.map(t => t.name).join(', ') %>" />
+  </div>
+  <div class="form-group">
+    <label>Stack (comma-separated, optional)</label>
+    <input type="text" name="stack" value="<%= (project.stack || []).join(', ') %>" />
+  </div>
+  <div class="form-group">
+    <label>Active</label>
+    <select name="isActive">
+      <option value="true"  <%= project.isActive ? 'selected' : '' %>>Yes — public</option>
+      <option value="false" <%= !project.isActive ? 'selected' : '' %>>No — hidden</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Upload New Image (added to gallery)</label>
+    <input type="file" name="image" accept="image/*" />
+  </div>
+  <button type="submit" class="btn">Save Changes</button>
+</form>
+
+<%# Image Management %>
+<hr style="margin-top:32px;" />
+<h2>Image Gallery</h2>
+
+<% if (!project.images || project.images.length === 0) { %>
+  <p>No images uploaded yet.</p>
+<% } else { %>
+  <div class="gallery" style="margin-top:16px;">
+    <% project.images.forEach(img => { %>
+      <div class="gallery__item" id="img-<%= img._id %>">
+        <img src="<%= img.path %>" alt="<%= img.filename %>" class="gallery__img" />
+        <div class="gallery__actions">
+          <% if (project.featuredImage === img.path) { %>
+            <span class="badge badge--featured">&#9733; Featured</span>
+          <% } else { %>
+            <form action="/admin/projects/<%= project._id %>/featured" method="POST" style="display:inline;">
+              <input type="hidden" name="imagePath" value="<%= img.path %>" />
+              <button type="submit" class="btn btn--sm">Set Featured</button>
+            </form>
+          <% } %>
+          <button onclick="deleteImage('<%= project._id %>', '<%= img._id %>')" class="btn btn--sm btn--danger">Delete</button>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<script>
+async function deleteImage(projectId, imageId) {
+  if (!confirm('Delete this image?')) return;
+  const res = await fetch('/admin/projects/' + projectId + '/images/' + imageId, { method: 'DELETE' });
+  const data = await res.json();
+  if (data.success) {
+    document.getElementById('img-' + imageId).remove();
+  } else {
+    alert(data.error || 'Could not delete image.');
+  }
+}
+</script>

@@ -1,0 +1,25 @@
+<div class="auth-box">
+  <h1>Create Account</h1>
+
+  <% if (error) { %>
+    <p class="msg msg--error"><%= error %></p>
+  <% } %>
+
+  <form action="/auth/register" method="POST">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required autofocus />
+    </div>
+    <div class="form-group">
+      <label>Nickname</label>
+      <input type="text" name="nickname" required placeholder="How you'll appear on the site" />
+    </div>
+    <div class="form-group">
+      <label>Password <small>(min 6 characters)</small></label>
+      <input type="password" name="password" required minlength="6" />
+    </div>
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+
+  <p style="margin-top:16px;">Already have an account? <a href="/auth/login">Login</a></p>
+</div>

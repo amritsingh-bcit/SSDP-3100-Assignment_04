@@ -1,0 +1,16 @@
+<div class="project-card">
+  <% if (project.featuredImage) { %>
+    <img src="<%= project.featuredImage %>" alt="<%= project.title %>" class="project-card__img" />
+  <% } else { %>
+    <div class="project-card__img project-card__img--placeholder">No Image</div>
+  <% } %>
+  <div class="project-card__body">
+    <h3><a href="/projects/<%= project.slug %>"><%= project.title %></a></h3>
+    <% if (project.tagline) { %>
+      <p class="tagline"><em><%= project.tagline %></em></p>
+    <% } %>
+    <p><strong>Category:</strong> <%= project.categoryId ? project.categoryId.name : 'Uncategorized' %></p>
+    <p><strong>Tags:</strong> <%= project.tags.map(t => t.name).join(', ') %></p>
+    <a href="/projects/<%= project.slug %>" class="btn btn--sm">View Details &rarr;</a>
+  </div>
+</div>

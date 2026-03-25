@@ -1,0 +1,29 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>New User</h1>
+<a href="/admin/users">← Back to Users</a>
+
+<% if (error) { %><p class="msg msg--error"><%= error %></p><% } %>
+
+<form action="/admin/users" method="POST" style="margin-top:16px;">
+  <div class="form-group">
+    <label>Email (required)</label>
+    <input type="email" name="email" required />
+  </div>
+  <div class="form-group">
+    <label>Nickname (required)</label>
+    <input type="text" name="nickname" required />
+  </div>
+  <div class="form-group">
+    <label>Password (required, min 6 chars)</label>
+    <input type="password" name="password" required minlength="6" />
+  </div>
+  <div class="form-group">
+    <label>Role</label>
+    <select name="role">
+      <option value="USER">USER</option>
+      <option value="MODERATOR">MODERATOR</option>
+      <option value="ADMIN">ADMIN</option>
+    </select>
+  </div>
+  <button type="submit" class="btn">Create User</button>
+</form>

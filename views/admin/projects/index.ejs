@@ -1,0 +1,48 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>Projects</h1>
+<a href="/admin">← Dashboard</a> &nbsp;
+<a href="/admin/projects/new">+ New Project</a>
+
+<table border="1" cellpadding="6" style="width:100%; border-collapse: collapse; margin-top: 16px;">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Slug</th>
+      <th>Category</th>
+      <th>Tags</th>
+      <th>Active</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% projects.forEach(p => { %>
+      <tr id="project-<%= p._id %>">
+        <td><%= p.title %></td>
+        <td><%= p.slug %></td>
+        <td><%= p.categoryId ? p.categoryId.name : '—' %></td>
+        <td><%= p.tags.map(t => t.name).join(', ') %></td>
+        <td><%= p.isActive ? 'Yes' : 'No' %></td>
+        <td>
+          <a href="/projects/<%= p.slug %>" target="_blank">View</a>
+          &nbsp;
+          <a href="/admin/projects/<%= p._id %>/edit">Edit</a>
+          &nbsp;
+          <button onclick="deleteProject('<%= p._id %>', '<%= p.title %>')">Delete</button>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script>
+async function deleteProject(id, title) {
+  if (!confirm(`Delete project "${title}"?`)) return;
+  const res = await fetch(`/admin/projects/${id}`, { method: 'DELETE' });
+  const data = await res.json();
+  if (data.success) {
+    document.getElementById(`project-${id}`).remove();
+  } else {
+    alert(data.error || 'Could not delete project.');
+  }
+}
+</script>

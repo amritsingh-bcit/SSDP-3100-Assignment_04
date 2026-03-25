@@ -1,0 +1,32 @@
+<h1><%= typeof activeCategory !== 'undefined' ? activeCategory.name + ' Projects' : 'My Projects' %></h1>
+
+
+<form action="/projects" method="GET" style="margin-bottom: 20px;">
+  <input type="text" name="q" placeholder="Search projects..." value="<%= query.q || '' %>" />
+  <input type="text" name="tag" placeholder="Filter by tag..." value="<%= query.tag || '' %>" />
+  <button type="submit">Filter</button>
+  <% if (query.q || query.tag || typeof activeCategory !== 'undefined') { %>
+    <a href="/projects">Clear</a>
+  <% } %>
+</form>
+
+
+<div style="margin-bottom: 20px;">
+  <strong>Browse by category:</strong>
+  <a href="/projects">All</a>
+  <% categories.forEach(cat => { %>
+    &nbsp;|&nbsp;
+    <a href="/projects/category/<%= cat.slug %>"><%= cat.name %></a>
+  <% }) %>
+</div>
+
+
+<div class="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+  <% if (projects.length > 0) { %>
+    <% projects.forEach(project => { %>
+      <%- include('../partials/project-card', { project }) %>
+    <% }) %>
+  <% } else { %>
+    <p>No projects found matching your search.</p>
+  <% } %>
+</div>

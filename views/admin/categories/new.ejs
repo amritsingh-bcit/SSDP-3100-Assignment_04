@@ -1,0 +1,29 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>New Category</h1>
+<a href="/admin/categories">← Back to Categories</a>
+
+<% if (error) { %>
+  <p style="color: red;"><%= error %></p>
+<% } %>
+
+<form action="/admin/categories" method="POST" style="margin-top: 16px;">
+  <div>
+    <label>Name (required):<br />
+      <input type="text" name="name" required />
+    </label>
+  </div>
+  <br />
+  <div>
+    <label>Slug (required, URL-safe e.g. "web-dev"):<br />
+      <input type="text" name="slug" required pattern="[a-z0-9\-]+" title="Lowercase letters, numbers, and hyphens only" />
+    </label>
+  </div>
+  <br />
+  <div>
+    <label>Description (optional):<br />
+      <textarea name="description" rows="3" cols="40"></textarea>
+    </label>
+  </div>
+  <br />
+  <button type="submit">Create Category</button>
+</form>

@@ -1,0 +1,44 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>Users</h1>
+<a href="/admin">← Dashboard</a> &nbsp;
+<a href="/admin/users/new">+ New User</a>
+
+<% if (message) { %><p class="msg msg--error"><%= message %></p><% } %>
+
+<table style="margin-top:16px;">
+  <thead>
+    <tr><th>Nickname</th><th>Email</th><th>Role</th><th>Last Login</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% users.forEach(u => { %>
+      <tr id="user-<%= u._id %>">
+        <td><%= u.nickname %></td>
+        <td><%= u.email %></td>
+        <td><span class="nav-role nav-role--<%= u.role.toLowerCase() %>"><%= u.role %></span></td>
+        <td><%= u.lastLogin ? new Date(u.lastLogin).toLocaleDateString() : 'Never' %></td>
+        <td>
+          <a href="/admin/users/<%= u._id %>/edit">Edit</a>
+          &nbsp;
+          <% if (u._id.toString() !== currentUser._id.toString()) { %>
+            <button onclick="deleteUser('<%= u._id %>', '<%= u.nickname %>')" class="btn--danger">Delete</button>
+          <% } else { %>
+            <span style="color:#999;">(you)</span>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script>
+async function deleteUser(id, name) {
+  if (!confirm('Delete user "' + name + '"?')) return;
+  const res = await fetch('/admin/users/' + id, { method: 'DELETE' });
+  const data = await res.json();
+  if (data.success) {
+    document.getElementById('user-' + id).remove();
+  } else {
+    alert(data.error || 'Could not delete user.');
+  }
+}
+</script>

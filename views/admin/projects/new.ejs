@@ -1,0 +1,53 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>New Project</h1>
+<a href="/admin/projects">← Back to Projects</a>
+
+<% if (error) { %><p class="msg msg--error"><%= error %></p><% } %>
+
+<form action="/admin/projects" method="POST" enctype="multipart/form-data" style="margin-top:16px;">
+  <div class="form-group">
+    <label>Title (required)</label>
+    <input type="text" name="title" required />
+  </div>
+  <div class="form-group">
+    <label>Slug (required, e.g. "my-project")</label>
+    <input type="text" name="slug" required pattern="[a-z0-9\-]+" />
+  </div>
+  <div class="form-group">
+    <label>Description (required)</label>
+    <textarea name="description" rows="4" required></textarea>
+  </div>
+  <div class="form-group">
+    <label>Tagline (optional)</label>
+    <input type="text" name="tagline" />
+  </div>
+  <div class="form-group">
+    <label>Category (required)</label>
+    <select name="categoryId" required>
+      <option value="">-- Select --</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>"><%= cat.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Tags (comma-separated)</label>
+    <input type="text" name="tags" placeholder="dom, events, crud" />
+  </div>
+  <div class="form-group">
+    <label>Stack (comma-separated, optional)</label>
+    <input type="text" name="stack" placeholder="html, css, javascript" />
+  </div>
+  <div class="form-group">
+    <label>Active</label>
+    <select name="isActive">
+      <option value="true">Yes — public</option>
+      <option value="false">No — hidden</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Upload Image (optional, becomes featured)</label>
+    <input type="file" name="image" accept="image/*" />
+  </div>
+  <button type="submit" class="btn">Create Project</button>
+</form>

@@ -1,0 +1,56 @@
+AI Integration:
+
+Tools Used: Google Gemini and ChatGPT
+
+
+1. Architecture
+
+I used AI to help map out a clean MVC structure. This led to the separation
+of my routes into admin, api, and pages folders for better organization.
+
+
+2. Boilerplate & Logic
+
+I used AI to generate the initial Mongoose schemas in the models/ directory
+and to help draft the filtering logic found in services/projectFilters.js.
+
+
+3. Frontend Templating
+
+The AI helped me figure out how to pass data efficiently through EJS partials
+(like project-card.ejs) to avoid repeating code across my views.
+
+
+4. Debugging
+
+When I ran into issues with relative file paths for the images in
+public/images/projects/, the AI helped me debug the static middleware
+settings in server.js.
+
+
+5. Image Upload — config/multer.js
+
+I used AI to help set up image uploading in config/multer.js. I asked AI
+to refactor the code and find a more efficient way to handle image uploads.
+AI helped configure multer with disk storage, a file type filter that only
+allows image formats, a file size limit, and random file naming to avoid
+collisions. This made the upload logic cleaner and more secure compared to
+my original approach.
+
+
+6. Auth Middleware — middleware/auth.js
+
+I used AI to improve auth.js. AI helped refactor the authentication
+middleware to support multiple user roles (USER, MODERATOR, ADMIN) in a
+reusable way. It introduced a role-level system and a requireRole() function
+so that a single middleware could protect routes at different permission
+levels instead of writing separate checks for each route.
+
+
+7. Admin Setup
+
+I used AI to help build the admin panel. AI helped me set up the admin
+routes, protect them so only ADMIN users can access them, and create the
+views for managing users, projects, categories, and contacts. It also guided
+me on how to structure the admin section cleanly under the /admin prefix in
+server.js.

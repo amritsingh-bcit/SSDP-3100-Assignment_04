@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Admin' %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-links">
+      <a href="/">&#8592; Site</a>
+      <a href="/admin">Dashboard</a>
+      <% if (currentUser && currentUser.role === 'ADMIN') { %>
+        <a href="/admin/projects">Projects</a>
+        <a href="/admin/categories">Categories</a>
+        <a href="/admin/users">Users</a>
+      <% } %>
+      <% if (currentUser && (currentUser.role === 'MODERATOR' || currentUser.role === 'ADMIN')) { %>
+        <a href="/admin/contacts">Contacts</a>
+      <% } %>
+    </div>
+    <div class="nav-user">
+      <% if (currentUser) { %>
+        <span class="nav-nickname"><%= currentUser.nickname %></span>
+        <span class="nav-role nav-role--<%= currentUser.role.toLowerCase() %>"><%= currentUser.role %></span>
+        <form action="/auth/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn-nav">Logout</button>
+        </form>
+      <% } %>
+    </div>
+  </nav>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

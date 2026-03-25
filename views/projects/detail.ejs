@@ -1,0 +1,47 @@
+<article class="project-detail">
+  <% if (project.featuredImage) { %>
+    <img src="<%= project.featuredImage %>" alt="<%= project.title %>" class="project-hero" />
+  <% } %>
+
+  <h1><%= project.title %></h1>
+  <% if (project.tagline) { %>
+    <p class="tagline"><em><%= project.tagline %></em></p>
+  <% } %>
+
+  <p>
+    <strong>Category:</strong>
+    <% if (project.categoryId) { %>
+      <a href="/projects/category/<%= project.categoryId.slug %>"><%= project.categoryId.name %></a>
+    <% } else { %>Uncategorized<% } %>
+  </p>
+
+  <hr />
+  <p><%= project.description %></p>
+
+  <h3>Tags</h3>
+  <ul class="tag-list">
+    <% project.tags.forEach(tag => { %>
+      <li><a href="/projects?tag=<%= tag.name %>" class="tag"><%= tag.name %></a></li>
+    <% }) %>
+  </ul>
+
+  <% if (project.stack && project.stack.length > 0) { %>
+    <h3>Tech Stack</h3>
+    <ul class="tag-list">
+      <% project.stack.forEach(item => { %>
+        <li class="tag"><%= item %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <% if (project.images && project.images.length > 0) { %>
+    <h3>Gallery</h3>
+    <div class="gallery">
+      <% project.images.forEach(img => { %>
+        <a href="<%= img.path %>" target="_blank">
+          <img src="<%= img.path %>" alt="<%= img.filename || project.title %>" class="gallery__img" />
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</article>

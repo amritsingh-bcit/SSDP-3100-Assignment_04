@@ -1,0 +1,51 @@
+<% layout = 'layouts/layout-admin' %>
+<h1>Categories</h1>
+<a href="/admin">← Dashboard</a> &nbsp;
+<a href="/admin/categories/new">+ New Category</a>
+
+<% if (typeof message !== 'undefined' && message) { %>
+  <p style="color: red;"><%= message %></p>
+<% } %>
+
+<table border="1" cellpadding="6" style="width:100%; border-collapse: collapse; margin-top: 16px;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Slug</th>
+      <th>Description</th>
+      <th>Projects</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% categories.forEach(cat => { %>
+      <tr id="category-<%= cat._id %>">
+        <td><%= cat.name %></td>
+        <td><%= cat.slug %></td>
+        <td><%= cat.description || '—' %></td>
+        <td><%= cat.projectCount %></td>
+        <td>
+          <a href="/admin/categories/<%= cat._id %>/edit">Edit</a>
+          &nbsp;
+          <button
+            onclick="deleteCategory('<%= cat._id %>', '<%= cat.name %>')"
+            <%= cat.projectCount > 0 ? 'disabled title="Cannot delete: projects reference this category"' : '' %>
+          >Delete</button>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script>
+async function deleteCategory(id, name) {
+  if (!confirm(`Delete category "${name}"?`)) return;
+  const res = await fetch(`/admin/categories/${id}`, { method: 'DELETE' });
+  const data = await res.json();
+  if (data.success) {
+    document.getElementById(`category-${id}`).remove();
+  } else {
+    alert(data.error || 'Could not delete category.');
+  }
+}
+</script>
